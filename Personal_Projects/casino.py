@@ -1,16 +1,22 @@
 import random
+import time
+rich = False
 right = None
 balance = 1000
 running = True
 bet = 0
+rounds = 0
+wins = 0
+loses = 0
 
 print('''welcome to eggworker0th's casino
-starting balance is 1,000''')
+starting balance is 1,000
+fair warning, this game requires high rng to beat''')
 while running == True:
     bet = 0
     while True:
         try:
-            bet = int(input("how much do you bet? "))
+            bet = float(input("how much do you bet? "))
             if bet <= 0:
                 print("please enter a valid number")
             elif bet > balance:
@@ -36,21 +42,64 @@ while running == True:
         right = "red"
     if ran1 == 2:
         right = "black"
-    upper = random.randint(24,50)
+
+    #"loading." "loading.." "loading..."
+    print("\nloading", end="", flush=True)
+    for _ in range(3):
+        time.sleep(0.5)
+        print(".", end="", flush=True)
+    time.sleep(0.5)
+    print("\n")
+
+    upper = random.randint(24,51)
     lower = random.randint(1,26)
     if gam_n == right and gam in range(lower,upper):
-        print(f'you won {bet} dollars!')
+        print(f'you won {bet*2} dollars!')
         balance += bet*2
+        wins += 1
+        rounds += 1
         print(f'your balance is now {balance}')
     else:
         print('you lost, try gambling again later')
         balance -= bet
+        loses += 1
+        rounds += 1
         print(f'your balance is now {balance}')
     if balance <= 0:
         print('you fell into debt, game over')
+        print(f'''you lost {loses} times \n you won {wins} times \n and you played {rounds} rounds''')
         break
+    if balance >= 10000:
+        rich = True
+        print('''YOU GOT R11CH!!!!!!
+       ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⡀⢠⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⣔⣶⣹⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣀⠀⣾⣷⣿⣏⠽⣫⣦⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣜⡼⢫⢧⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⢯⣷⢾⡿⣽⡹⢿⣶⣾⣷⣷⣖⡢⢄⣀⣀⣀⣀⣀⣀⣌⣾⣭⣿⡏⡾⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⣾⣯⡷⣹⢻⣿⣿⣾⣱⣦⢏⡼⣛⡳⣬⣛⠿⣷⣢⢾⣿⣿⣿⣿⣿⣅⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡀⠹⢿⣿⢳⠿⣻⣿⣯⣛⢷⣺⡕⣣⠳⣥⣻⣣⣾⣷⣿⣏⡷⠟⣚⣙⣓⠯⢽⣷⡄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣝⣟⣶⣌⠙⠻⢿⣿⣿⡿⣾⢽⣷⡱⣿⣿⡽⢶⣛⡿⣿⣿⣿⣿⣭⣽⣾⠿⠛⣻⠇⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠃⠀⠙⢻⣷⡄⠘⣯⠟⡶⢯⣿⣾⣿⡯⢶⣟⣛⣾⡯⠽⠿⠛⠋⠉⣁⣤⡤⢴⠋⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠃⠀⡈⠀⠄⠙⢿⣦⣽⣿⣾⣷⡿⠷⠚⠉⠉⠀⡀⠀⠀⡀⡀⣄⣴⠶⠋⠀⡀⠸⣇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡀⠀⠐⠀⠂⠄⡀⠉⠓⠶⠲⠚⠉⢩⣏⢻⣛⠛⠛⠛⠛⠉⡉⠉⠀⡀⠄⠂⢀⠀⠸⡇⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣇⠀⠌⠀⠁⠠⠐⠀⠂⠀⢄⣠⣤⣿⣿⣾⣷⣤⣤⡀⠄⠐⠀⠄⠁⡀⠄⠂⠀⠄⣸⡇⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⠷⣤⣈⠐⠀⠠⠁⡀⣡⣿⣿⣿⣿⣿⢿⣿⣿⣿⣿⣦⠐⠈⢀⠐⠀⣀⣀⣡⣴⢿⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣇⠀⠉⠙⠂⠀⠄⠂⠁⣿⣿⣿⣿⣿⣿⢸⡿⣿⡿⡿⠿⠆⠀⠌⠀⠂⠉⠋⠉⢉⢸⡆⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡏⠀⠌⠀⠐⠈⢀⠐⠈⠹⣿⣿⣿⣿⣿⣿⣿⣦⣤⣀⠐⠀⠠⠈⢀⠁⠐⠈⢰⡏⠰⡇⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⡐⠈⢀⠂⠠⠀⢂⠀⡉⠛⠿⣿⣿⣿⣿⣿⣿⣿⣷⡌⠀⢂⠠⠐⠈⠀⣿⡇⠘⣧⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡏⠀⡐⠀⠀⠂⠀⠁⠐⢠⣤⣴⣶⣶⢸⣿⢹⡟⣿⣿⣿⣿⣷⠀⠠⠀⠐⠈⠀⢸⣇⠈⣿⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠄⠂⠁⠠⢁⠈⠄⠘⢿⣿⣿⣿⣿⣿⣼⣿⣿⣿⣿⣿⠇⠀⡐⠀⠡⠀⢁⠀⡈⠀⢹⡆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⠶⣤⣄⡐⠈⢀⠠⠐⠀⠂⠈⠻⠿⣿⣿⣿⣿⣿⣿⡿⠟⠁⠠⠐⠀⠈⠄⠈⠀⠠⢀⣤⡿⢧⣄⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⡀⠀⡀⠈⢁⠀⠀⠄⠂⠀⣁⠀⠐⠀⠸⠿⠸⠗⠀⠀⣀⡈⠀⠐⠀⠡⠀⠐⠒⠛⠉⠁⠀⠀⠹⣦⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠇⠀⡀⠄⠁⠠⠐⠈⡀⠌⠀⠈⠉⠛⠛⠛⠟⠻⠛⠛⠛⠉⢀⠐⠈⢀⠁⠠⠁⢀⠂⠠⠁⠈⠠⠀⢻⡄⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣰⣋⡤⣴⣤⣀⠈⠄⠀⡁⠠⠀⠌⢀⠡⠐⠀⠂⡀⠂⠁⡀⠂⢈⠀⠠⠈⢀⠀⠂⠠⠀⠠⢀⠐⠀⠂⢄⣸⠇⠀⠀⠀
+⠀⣀⣀⣤⣴⣶⣞⣿⣟⠾⣽⣫⣽⣓⣯⣶⡁⠀⠄⠐⠠⠀⠠⠀⠂⠁⡀⠄⠁⡀⠐⡀⠠⠁⢀⠂⣀⣈⣤⣬⣤⣴⣶⣯⣽⢻⢶⣧⣆⢄⡀
+⢻⡷⢯⣗⣺⣻⣿⣝⠾⣽⣶⣿⣿⣿⣿⡯⡁⠑⠚⠒⠶⠶⠶⠶⠶⠦⡤⢤⠤⠤⠤⠤⠴⠒⢺⣿⢽⣺⢯⡽⠮⣟⣻⣿⣿⣿⣟⢶⣺⣿⣷
+⠀⠉⠛⠺⠿⠿⠖⠛⠛⠻⢿⣿⢯⣝⡲⣭⣿⣵⢢⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠓⠿⢿⣿⣻⠭⠷⠟⠛⠛⠉⠉⠁⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠓⠿⣿⣶⣶⣏⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀''')
     continu3 = input("do you want to continue (yes or no)")
     if continu3.lower().strip() == "no":
+        print(f'''you lost {loses} times \n you won {wins} times \n and you played {rounds} rounds''')
+        time.sleep(5)
         running = False
         break
     elif continu3.lower().strip() == "yes":
@@ -60,9 +109,12 @@ while running == True:
             print(f'what is {continu3}??')
             continu3 = input("do you want to continue (yes or no)")
             if continu3.strip().lower() == "no":
+                print(f'''you lost {loses} times \n you won {wins} times \n and you played {rounds} rounds''')
+                time.sleep(5)
                 running = False
                 break
             elif continu3.lower().strip() == "yes":
                 print('lets try this again \n')
 
-
+if rich is True:
+    print('nice')
